@@ -25,6 +25,8 @@ jobs:
         run: if [ -n "$FIREBASE_SERVICE_ACCOUNT" ]; then echo "var=1" >> "$GITHUB_OUTPUT"; else echo "FIREBASE_SERVICE_ACCOUNT gizli değeri eklenmemiş, atlanıyor."; fi
       - if: steps.hazir.outputs.var
         uses: actions/checkout@v4
+        with:
+          repository: Mhrcynk/gunebakan
       - if: steps.hazir.outputs.var
         uses: actions/setup-node@v4
         with:

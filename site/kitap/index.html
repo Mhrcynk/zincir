@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Günebakan</title>
+<meta name="description" content="Günebakan yeni adresinde: mhrcynk.github.io/gunebakan">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FCEFDD">
+<link rel="icon" type="image/png" href="/gunebakan/icon-192.png?v=3">
+<style>
+@font-face { font-family: Nunito; font-weight: 600; font-display: swap; src: url(/gunebakan/ortak/nunito-600.woff2?v=1) format('woff2'); }
+@font-face { font-family: Nunito; font-weight: 900; font-display: swap; src: url(/gunebakan/ortak/nunito-900.woff2?v=1) format('woff2'); }
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; font: 600 17px/1.5 Nunito, system-ui, sans-serif; color: #2a2418; background: #fcefdd; }
+main { max-width: 420px; padding: 32px 24px calc(32px + env(safe-area-inset-bottom)); text-align: center; }
+img { width: 88px; height: 88px; border-radius: 22px; }
+h1 { font-weight: 900; font-size: 28px; line-height: 1.25; margin: 16px 0 6px; }
+ol { list-style: none; padding: 0; margin: 20px 0 0; text-align: left; display: grid; gap: 14px; counter-reset: a; }
+li { counter-increment: a; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; }
+li::before { content: counter(a); width: 34px; height: 34px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-weight: 900; }
+li b { font-weight: 900; }
+.not { margin-top: 18px; font-size: 15.5px; color: #5a5140; text-align: left; }
+button, a.dugme { display: block; width: 100%; min-height: 54px; margin-top: 12px; border: 0; border-radius: 28px; background: #2a2418; color: #fff; font: 900 17px/1.3 Nunito, system-ui, sans-serif; padding: 15px 18px; text-decoration: none; cursor: pointer; }
+a.dugme { background: none; color: #2a2418; box-shadow: inset 0 0 0 2.5px #2a2418; }
+#kopya { margin-top: 24px; }
+:focus-visible { outline: 3px solid #dd8b3f; outline-offset: 3px; }
+[hidden] { display: none !important; }
+</style>
+<script>
+/* Eski adresin devamı korunur: /zincir/davet/#kod, /gunebakan/davet/#kod olur */
+var yeni = location.pathname.replace(/^\/zincir(?=\/|$)/, '/gunebakan').replace(/\/izle\/.*$/, '/') + location.search + location.hash;
+/* Ana ekrandaki eski simge yeni adrese geçemez, ne yapılacağı anlatılır. Davet, giriş ve bildirim bağlantıları beklemez */
+var simge = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+var kapi = /^\/zincir\/(index\.html|gecer\/|ingilizce\/|kitap\/)?$/.test(location.pathname) && !location.search && !location.hash;
+if (!(simge && kapi) && location.pathname.indexOf("/zincir") === 0) location.replace(yeni);
+</script>
+</head>
+<body>
+<main hidden>
+<img src="/gunebakan/icon-192.png?v=3" alt="">
+<h1>Günebakan taşındı</h1>
+<p>Simgeyi bir kez yenilemen yeterli.</p>
+<ol>
+<li><span><b>Safari’de aç:</b> mhrcynk.github.io/gunebakan</span></li>
+<li><span>Paylaş düğmesine, sonra <b>Ana Ekrana Ekle</b>’ye dokun.</span></li>
+<li><span>Yeni simgeden Google ile gir, bildirimi yeniden aç ve <b>eski simgeyi sil</b>.</span></li>
+</ol>
+<p class="not">Kaydın Google hesabında durur, kaybolmaz. Hiç giriş yapmadıysan önce aşağıdan devam edip giriş yap. Geçer ve Dile Gel’deki ses kayıtların taşınmaz, bu simgede kalır.</p>
+<button id="kopya" type="button">Adresi kopyala</button>
+<a class="dugme" id="devam" href="/gunebakan/">Şimdilik buradan devam et</a>
+</main>
+<noscript><p><a href="/gunebakan/">Günebakan yeni adresinde</a></p></noscript>
+<script>
+if (simge && kapi) {
+  document.querySelector('main').hidden = false;
+  document.getElementById('devam').href = yeni;
+  document.getElementById('kopya').onclick = function () {
+    var d = this;
+    var a = 'https://mhrcynk.github.io/gunebakan/';
+    (navigator.clipboard ? navigator.clipboard.writeText(a) : Promise.reject()).then(function () { d.textContent = 'Kopyalandı, Safari’ye yapıştır'; }, function () { d.textContent = a; });
+  };
+}
+</script>
+</body>
+</html>

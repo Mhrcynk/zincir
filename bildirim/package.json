@@ -1,7 +1,0 @@
-{
-  "name": "zincir-bildirim",
-  "private": true,
-  "type": "module",
-  "scripts": { "start": "esbuild gonder.ts --bundle --platform=node --format=esm --packages=external --tsconfig=../tsconfig.json --outfile=gonder.mjs --log-level=warning && node gonder.mjs" },
-  "dependencies": { "esbuild": "0.28.2", "firebase-admin": "^14.7.0", "web-push": "^4.0.0" }
-}
